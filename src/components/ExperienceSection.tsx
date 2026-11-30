@@ -50,6 +50,7 @@ const JobRow = ({ job }: { job: Job }) => {
         <h3 className="font-display text-2xl md:text-3xl text-foreground">
           {job.url ? (
             <a
+              data-cuelume-tap
               href={job.url}
               target="_blank"
               rel="noopener noreferrer"

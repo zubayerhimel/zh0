@@ -43,6 +43,7 @@ const ProjectsSection = () => {
                 <h3 className="font-display text-2xl md:text-3xl text-foreground">
                   {project.url ? (
                     <a
+                      data-cuelume-tap
                       href={project.url}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -71,6 +72,8 @@ const ProjectsSection = () => {
                     )}
                     {project.source && (
                       <a
+                        data-cuelume-tap
+                        data-cuelume-emphasis="subtle"
                         href={project.source}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -102,6 +105,8 @@ const ProjectsSection = () => {
           type="button"
           aria-expanded={expanded}
           aria-controls={listId}
+          {...(expanded ? { "data-cuelume-close": "" } : { "data-cuelume-open": "" })}
+          data-cuelume-emphasis="subtle"
           onClick={() => setExpanded((value) => !value)}
           className="group flex w-full items-center justify-center gap-2 border-y border-border py-5 font-body text-sm text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
         >

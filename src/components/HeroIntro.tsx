@@ -105,6 +105,8 @@ const HeroIntro = () => {
 
             <div className="flex flex-wrap gap-3">
               <a
+                data-cuelume-tap
+                data-cuelume-emphasis="subtle"
                 href="https://github.com/zubayerhimel"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -114,6 +116,8 @@ const HeroIntro = () => {
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-transform duration-300 transition-all" />
               </a>
               <a
+                data-cuelume-tap
+                data-cuelume-emphasis="subtle"
                 href="https://linkedin.com/in/zubayerhimel"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -123,6 +127,8 @@ const HeroIntro = () => {
                 <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-transform duration-300 transition-all" />
               </a>
               <a
+                data-cuelume-tap
+                data-cuelume-emphasis="subtle"
                 href="https://twitter.com/zubayerhimel0"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -133,6 +139,8 @@ const HeroIntro = () => {
               </a>
               <div className="group flex items-center gap-1 group/email">
                 <a
+                  data-cuelume-tap
+                  data-cuelume-emphasis="subtle"
                   href={`mailto:${EMAIL}`}
                   className="font-body text-sm text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4 flex gap-1 items-center"
                 >

@@ -65,6 +65,8 @@ const ActivitySection = () => {
           <>
             {total.toLocaleString("en-US")} contributions on{" "}
             <a
+              data-cuelume-tap
+              data-cuelume-emphasis="subtle"
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"

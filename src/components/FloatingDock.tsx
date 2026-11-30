@@ -81,6 +81,7 @@ export const FloatingDock = () => {
           <Tooltip>
             <TooltipTrigger asChild>
               <a
+                data-cuelume-tap
                 href="/llms.txt"
                 target="_blank"
                 rel="noopener"

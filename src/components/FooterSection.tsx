@@ -21,6 +21,7 @@ const FooterSection = () => {
 
         <div className="relative mt-10 flex flex-wrap items-center gap-3">
           <a
+            data-cuelume-tap
             href={`mailto:${EMAIL}`}
             className="font-display text-2xl md:text-4xl text-foreground underline decoration-border decoration-1 underline-offset-8 transition-colors hover:decoration-foreground"
           >
@@ -48,6 +49,8 @@ const FooterSection = () => {
             {FOOTER_LINKS.map((link) => (
               <li key={link.label}>
                 <a
+                  data-cuelume-tap
+                  data-cuelume-emphasis="subtle"
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"

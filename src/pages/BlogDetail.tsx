@@ -105,6 +105,8 @@ const BlogDetail = () => {
                 if (isExternal) {
                   return (
                     <a
+                      data-cuelume-tap
+                      data-cuelume-emphasis="subtle"
                       {...props}
                       target="_blank"
                       rel="noopener noreferrer"
