@@ -1,7 +1,9 @@
 import { LazyMotion, MotionConfig } from "motion/react";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes, StaticRouter, useLocation } from "react-router";
+import NavigationSound from "@/components/NavigationSound";
 import { PageTransition } from "@/components/PageTransition";
+import { SoundProvider } from "@/components/SoundProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Layout from "./components/Layout";
@@ -38,6 +40,7 @@ export const AppShell = ({ location }: { location?: string }) => {
   const pages = (
     <>
       <ScrollToTop />
+      <NavigationSound />
       <Layout>
         <AnimatedRoutes />
       </Layout>
@@ -45,17 +48,19 @@ export const AppShell = ({ location }: { location?: string }) => {
   );
   return (
     <ThemeProvider defaultTheme="system" storageKey="app-theme">
-      <LazyMotion features={loadMotionFeatures} strict>
-        <MotionConfig reducedMotion="user">
-          <TooltipProvider>
-            {location === undefined ? (
-              <BrowserRouter>{pages}</BrowserRouter>
-            ) : (
-              <StaticRouter location={location}>{pages}</StaticRouter>
-            )}
-          </TooltipProvider>
-        </MotionConfig>
-      </LazyMotion>
+      <SoundProvider>
+        <LazyMotion features={loadMotionFeatures} strict>
+          <MotionConfig reducedMotion="user">
+            <TooltipProvider>
+              {location === undefined ? (
+                <BrowserRouter>{pages}</BrowserRouter>
+              ) : (
+                <StaticRouter location={location}>{pages}</StaticRouter>
+              )}
+            </TooltipProvider>
+          </MotionConfig>
+        </LazyMotion>
+      </SoundProvider>
     </ThemeProvider>
   );
 };

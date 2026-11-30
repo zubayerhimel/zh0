@@ -1,6 +1,7 @@
-import { Bot, BriefcaseBusiness, Home, Mail, Moon, NotebookText, Search, Sun } from "lucide-react";
+import { Bot, BriefcaseBusiness, Home, Mail, Moon, NotebookText, Search, Sun, Volume2, VolumeX } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { useModKey, useOpenCommandMenu } from "@/hooks/use-command-menu";
+import { useSound } from "@/hooks/use-sound";
 import { useTheme } from "@/hooks/use-theme";
 import { cn } from "@/lib/utils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
@@ -10,6 +11,7 @@ export const FloatingDock = () => {
   const location = useLocation();
   const openCommandMenu = useOpenCommandMenu();
   const modKey = useModKey();
+  const { enabled: soundOn, toggleSound } = useSound();
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -110,6 +112,24 @@ export const FloatingDock = () => {
             <TooltipContent side="top" className="text-xs font-medium">
               {resolvedTheme === "dark" ? "Light theme" : "Dark theme"}{" "}
               <kbd className="ml-1 font-body text-[10px] text-muted-foreground">D</kbd>
+            </TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                onClick={toggleSound}
+                aria-label="Interface sounds"
+                aria-pressed={soundOn}
+                className="p-2 rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-all duration-300 hover:scale-110 active:scale-95"
+              >
+                {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="top" className="text-xs font-medium">
+              {soundOn ? "Mute sounds" : "Turn on sounds"}{" "}
+              <kbd className="ml-1 font-body text-[10px] text-muted-foreground">M</kbd>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
