@@ -1,3 +1,4 @@
+import { play } from "cuelume";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -23,8 +24,10 @@ const CopyForAgentsButton = ({ markdown }: { markdown: string }) => {
     try {
       await navigator.clipboard.writeText(markdown);
       setStatus("copied");
+      play("success", { emphasis: "subtle" });
     } catch {
       setStatus("failed");
+      play("error", { emphasis: "subtle" });
     }
   };
 

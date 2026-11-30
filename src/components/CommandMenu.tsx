@@ -1,6 +1,7 @@
 import stats from "virtual:site-stats";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Command } from "cmdk";
+import { play } from "cuelume";
 import { ArrowUpRight, Bot, Check, Copy, CornerDownLeft, FileText, Hash, Rss, SunMoon } from "lucide-react";
 import type React from "react";
 import { FaLinkedinIn } from "react-icons/fa6";
@@ -53,17 +54,28 @@ const Item = ({
   </Command.Item>
 );
 
-const CommandMenu = ({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) => {
+const CommandMenu = ({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean, quiet?: boolean) => void;
+}) => {
   const navigate = useNavigate();
   const { resolvedTheme, setTheme } = useTheme();
   const { copied, copy } = useCopy();
   const modKey = useModKey();
 
+  // The chosen action makes the sound (a route change plays navigate), so the menu closes quietly.
   const run = (action: () => void) => () => {
-    onOpenChange(false);
+    onOpenChange(false, true);
     action();
   };
-  const openUrl = (url: string) => run(() => window.open(url, "_blank", "noopener,noreferrer"));
+  const openUrl = (url: string) =>
+    run(() => {
+      play("tap");
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
   const goToSection = (id: string) => run(() => navigate(`/#${id}`));
 
   return (
@@ -77,6 +89,8 @@ const CommandMenu = ({ open, onOpenChange }: { open: boolean; onOpenChange: (ope
           <Dialog.Title className="sr-only">Search the site</Dialog.Title>
           <Command loop className="flex max-h-[min(32rem,76vh)] flex-col">
             <Command.Input
+              data-cuelume-type
+              data-cuelume-emphasis="subtle"
               placeholder="Search projects, posts and pages…"
               className="w-full border-b border-border bg-transparent px-5 py-4 font-body text-base text-foreground outline-none placeholder:text-muted-foreground"
             />

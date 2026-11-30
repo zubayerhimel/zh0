@@ -1,3 +1,4 @@
+import { play } from "cuelume";
 import { useCallback, useEffect, useState } from "react";
 import { type ResolvedTheme, type Theme, ThemeProviderContext } from "@/hooks/use-theme";
 import { isTyping } from "@/lib/utils";
@@ -28,6 +29,8 @@ export function ThemeProvider({
     (next: Theme) => {
       localStorage.setItem(storageKey, next);
       setTheme(next);
+      // Dark is the switch going off: the toggle plays backwards.
+      play("toggle", { direction: next === "dark" ? "back" : "forward" });
     },
     [storageKey],
   );

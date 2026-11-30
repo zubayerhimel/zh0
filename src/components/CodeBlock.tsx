@@ -1,3 +1,4 @@
+import { play } from "cuelume";
 import { Check, Copy } from "lucide-react";
 import { type ComponentProps, isValidElement, type ReactNode, useEffect, useState } from "react";
 
@@ -29,8 +30,10 @@ const CopyCodeButton = ({ code }: { code: string }) => {
     try {
       await navigator.clipboard.writeText(code);
       setStatus("copied");
+      play("success", { emphasis: "subtle" });
     } catch {
       setStatus("failed");
+      play("error", { emphasis: "subtle" });
     }
   };
 

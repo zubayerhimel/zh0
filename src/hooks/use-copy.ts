@@ -1,3 +1,4 @@
+import { play } from "cuelume";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /** Copies text to the clipboard; `copied` stays true for `resetMs`. Returns false if the clipboard is unavailable. */
@@ -12,8 +13,10 @@ export const useCopy = (resetMs = 2000) => {
       try {
         await navigator.clipboard.writeText(text);
       } catch {
+        play("error", { emphasis: "subtle" });
         return false;
       }
+      play("success", { emphasis: "subtle" });
       setCopied(true);
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), resetMs);
