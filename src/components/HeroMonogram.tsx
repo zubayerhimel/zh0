@@ -99,6 +99,8 @@ const HeroMonogram = ({ className }: { className?: string }) => {
       ref={svgRef}
       viewBox="-22 -74 98 80"
       overflow="visible"
+      // Decorative, and its overflowing layers would otherwise sit on top of the links beside it.
+      pointerEvents="none"
       aria-hidden="true"
       className={className}
       style={{ "--ex": initial.ex.toFixed(3), "--ey": initial.ey.toFixed(3) } as React.CSSProperties}
