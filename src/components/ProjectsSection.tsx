@@ -7,7 +7,7 @@ import { projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 /** Projects shown before "Show more". The rest stay in the HTML (hidden) for crawlers and find-in-page. */
-const INITIAL_COUNT = 5;
+const INITIAL_COUNT = 6;
 
 const ProjectsSection = () => {
   const [expanded, setExpanded] = useState(false);

@@ -2,6 +2,7 @@ import autoBookmark from "@/assets/projects/auto-bookmark.webp";
 import bookify from "@/assets/projects/bookify.webp";
 import dotcrypt from "@/assets/projects/dotcrypt.webp";
 import fling from "@/assets/projects/fling.webp";
+import flux from "@/assets/projects/flux.webp";
 import lettercn from "@/assets/projects/lettercn.webp";
 import mailframe from "@/assets/projects/mailframe.webp";
 import memoryBooth from "@/assets/projects/memorybooth.webp";
@@ -24,27 +25,8 @@ export interface Project {
   image?: string;
 }
 
-// Newest first.
+// Featured first; the first INITIAL_COUNT in ProjectsSection show before "Show more".
 export const projects: Project[] = [
-  {
-    title: "Schemaweave",
-    kind: "Web app",
-    description:
-      "Turn JSON samples and API responses into TypeScript types, Zod schemas, JSON Schema, mock data, Prisma and Drizzle models, and OpenAPI. Paste JSON, import files or a cURL command, and it infers a schema you can refine, then export to any target. Runs entirely in your browser.",
-    stack: ["React", "TypeScript", "Vite", "Zod", "IndexedDB", "Tailwind CSS"],
-    url: "https://schemaweave.zh0.dev",
-    image: schemaweave,
-  },
-  {
-    title: "OGee",
-    kind: "Web app",
-    description:
-      "Design the image a link shows when it's shared. Paste a URL to pull its title and description, adjust a template on a live canvas, and export at 1200×630 with ready-to-paste meta tags for Next.js, Astro, Nuxt and more. It also checks any page's Open Graph and X tags and scores them.",
-    stack: ["TanStack Start", "React", "TypeScript", "Canvas API", "Zod", "Tailwind CSS"],
-    url: "https://ogee.zh0.dev",
-    image: ogee,
-    source: "https://github.com/zubayerhimel/ogee",
-  },
   {
     title: "dotcrypt",
     kind: "CLI and npm package",
@@ -74,6 +56,16 @@ export const projects: Project[] = [
     image: mailframe,
   },
   {
+    title: "Flux",
+    kind: "Web app",
+    description:
+      "Convert content between formats in the browser: Markdown and rich text, CSV and tables, PNG, JPEG and WebP images, and units. Export documents to Markdown, HTML, Word or PDF. Nothing you convert is uploaded.",
+    stack: ["Next.js", "React", "TypeScript", "Tiptap", "unified", "Papa Parse", "Tailwind CSS"],
+    url: "https://flux.zh0.dev",
+    image: flux,
+    source: "https://github.com/zubayerhimel/flux",
+  },
+  {
     title: "Nudge",
     kind: "Android, iOS and web app",
     description:
@@ -91,6 +83,25 @@ export const projects: Project[] = [
     url: "https://auto-bookmark.zh0.dev",
     image: autoBookmark,
     source: "https://github.com/zubayerhimel/auto-bookmark",
+  },
+  {
+    title: "Schemaweave",
+    kind: "Web app",
+    description:
+      "Turn JSON samples and API responses into TypeScript types, Zod schemas, JSON Schema, mock data, Prisma and Drizzle models, and OpenAPI. Paste JSON, import files or a cURL command, and it infers a schema you can refine, then export to any target. Runs entirely in your browser.",
+    stack: ["React", "TypeScript", "Vite", "Zod", "IndexedDB", "Tailwind CSS"],
+    url: "https://schemaweave.zh0.dev",
+    image: schemaweave,
+  },
+  {
+    title: "OGee",
+    kind: "Web app",
+    description:
+      "Design the image a link shows when it's shared. Paste a URL to pull its title and description, adjust a template on a live canvas, and export at 1200×630 with ready-to-paste meta tags for Next.js, Astro, Nuxt and more. It also checks any page's Open Graph and X tags and scores them.",
+    stack: ["TanStack Start", "React", "TypeScript", "Canvas API", "Zod", "Tailwind CSS"],
+    url: "https://ogee.zh0.dev",
+    image: ogee,
+    source: "https://github.com/zubayerhimel/ogee",
   },
   {
     title: "Bookify",
