@@ -63,7 +63,6 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "Tiptap", "unified", "Papa Parse", "Tailwind CSS"],
     url: "https://flux.zh0.dev",
     image: flux,
-    source: "https://github.com/zubayerhimel/flux",
   },
   {
     title: "Nudge",
