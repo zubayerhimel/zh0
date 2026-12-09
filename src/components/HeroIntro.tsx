@@ -2,6 +2,7 @@ import { ArrowUpRight, Check, Copy } from "lucide-react";
 import * as m from "motion/react-m";
 import HeroMonogram from "@/components/HeroMonogram";
 import { MarginNote } from "@/components/MarginNote";
+import NamePronunciation from "@/components/NamePronunciation";
 import { EMAIL } from "@/data/contact";
 import { useCopy } from "@/hooks/use-copy";
 
@@ -71,6 +72,14 @@ const HeroIntro = () => {
                 Zubayer <br className="hidden md:block" />
                 <span className="text-muted-foreground/40 font-light">Alam.</span>
               </m.h1>
+
+              <m.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.35 }}
+              >
+                <NamePronunciation />
+              </m.div>
             </div>
 
             <m.div
