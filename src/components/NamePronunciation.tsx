@@ -64,7 +64,7 @@ const NamePronunciation = ({ className }: { className?: string }) => {
         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
       </span>
       <span aria-hidden="true" className="tracking-wide">
-        zu·bai·yer
+        zu·ba·yer
       </span>
       <span
         aria-hidden="true"
