@@ -7,12 +7,14 @@ describe("NamePronunciation", () => {
   let container: HTMLDivElement;
   let root: Root;
   const button = () => container.querySelector("button") as HTMLButtonElement;
+  const isPlaying = () => button().querySelector(".text-primary") !== null;
 
   beforeEach(() => {
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
     container = document.createElement("div");
     document.body.appendChild(container);
     root = createRoot(container);
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -21,29 +23,30 @@ describe("NamePronunciation", () => {
     vi.restoreAllMocks();
   });
 
-  it("plays the name recording on click and resets when it ends", async () => {
+  it("plays a random voice on click, never the same twice in a row, and resets when it ends", async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, "play").mockResolvedValue(undefined);
-    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    // Math.random() of 0 always picks the first voice still in the pool.
+    vi.spyOn(Math, "random").mockReturnValue(0);
     act(() => root.render(<NamePronunciation />));
 
     await act(async () => button().click());
-    expect(play).toHaveBeenCalledOnce();
-    const audio = play.mock.contexts[0] as HTMLAudioElement;
-    expect(audio.src).toContain("/audio/zubayer-alam.m4a");
-    expect(button().querySelector(".text-primary")).not.toBeNull();
+    await act(async () => button().click());
+    const [first, second] = play.mock.contexts as HTMLAudioElement[];
+    expect(first.src).toContain("/audio/name-female.m4a");
+    expect(second.src).toContain("/audio/name-male.m4a");
+    expect(isPlaying()).toBe(true);
 
     act(() => {
-      audio.dispatchEvent(new Event("ended"));
+      second.dispatchEvent(new Event("ended"));
     });
-    expect(button().querySelector(".text-primary")).toBeNull();
+    expect(isPlaying()).toBe(false);
   });
 
   it("recovers when the browser blocks playback", async () => {
     vi.spyOn(HTMLMediaElement.prototype, "play").mockRejectedValue(new Error("NotAllowedError"));
-    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
     act(() => root.render(<NamePronunciation />));
 
     await act(async () => button().click());
-    expect(button().querySelector(".text-primary")).toBeNull();
+    expect(isPlaying()).toBe(false);
   });
 });
