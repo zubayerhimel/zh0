@@ -2,7 +2,7 @@ import { Volume1, Volume2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
-/** Recordings of "Zubayer Alam" in different voices (public/audio/name-*.m4a); one is picked at random per play. */
+/** Recordings of "Zubayer" in different voices (public/audio/name-*.m4a); one is picked at random per play. */
 const VOICES = ["female", "male", "whisper", "robot", "alien", "grandpa", "sung"] as const;
 
 type Voice = (typeof VOICES)[number];
@@ -15,7 +15,7 @@ const pickVoice = (previous: Voice | null): Voice => {
   return pool[Math.floor(Math.random() * pool.length)];
 };
 
-/** Speaker button that says "Zubayer Alam" in a random voice, with a phonetic spelling beside it. */
+/** Speaker button that says "Zubayer" in a random voice, with a phonetic spelling beside it. */
 const NamePronunciation = ({ className }: { className?: string }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [voice, setVoice] = useState<Voice | null>(null);
@@ -48,7 +48,7 @@ const NamePronunciation = ({ className }: { className?: string }) => {
     <button
       type="button"
       onClick={handlePlay}
-      aria-label="Hear how to pronounce Zubayer Alam"
+      aria-label="Hear how to pronounce Zubayer"
       title="Hear how to pronounce my name (a different voice each time)"
       className={cn(
         "group inline-flex items-center gap-2 rounded-full font-body text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-4 focus-visible:ring-offset-background",
