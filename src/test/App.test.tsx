@@ -12,6 +12,21 @@ describe("App smoke test", () => {
   beforeEach(() => {
     globalThis.IS_REACT_ACT_ENVIRONMENT = true;
     window.scrollTo = vi.fn();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            total: { lastYear: 942 },
+            contributions: [
+              { date: "2026-11-01", count: 0, level: 0 },
+              { date: "2026-11-02", count: 1, level: 1 },
+              { date: "2026-11-03", count: 2, level: 2 },
+            ],
+          }),
+        ),
+      ),
+    );
     consoleError = vi.spyOn(console, "error");
     container = document.createElement("div");
     document.body.appendChild(container);
@@ -22,6 +37,7 @@ describe("App smoke test", () => {
     container.remove();
     expect(consoleError.mock.calls).toEqual([]);
     consoleError.mockRestore();
+    vi.unstubAllGlobals();
   });
 
   const renderAt = async (path: string) => {
@@ -37,6 +53,7 @@ describe("App smoke test", () => {
   it("renders the home page", async () => {
     await renderAt("/");
     expect(container.textContent).toContain(blogs[0].title);
+    expect(container.textContent).toContain("942 contributions on GitHub");
   });
 
   it("renders the blog list", async () => {

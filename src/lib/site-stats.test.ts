@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type ContributionDay, monthLabels, toWeeks, yearsSince } from "./site-stats";
+import { type ContributionDay, monthLabels, parseGitHubContributions, toWeeks, yearsSince } from "./site-stats";
 
 const daysFrom = (start: string, count: number): ContributionDay[] =>
   Array.from({ length: count }, (_, i) => {
@@ -32,5 +32,24 @@ describe("yearsSince", () => {
   it("counts whole years", () => {
     expect(yearsSince("2021-02", new Date(2026, 10, 23))).toBe(5);
     expect(yearsSince("2021-12", new Date(2026, 10, 23))).toBe(4);
+  });
+});
+
+describe("parseGitHubContributions", () => {
+  it("extracts the last-year total and contribution days", () => {
+    const days = daysFrom("2026-12-01", 2);
+    expect(parseGitHubContributions({ total: { lastYear: 12 }, contributions: days })).toEqual({
+      total: 12,
+      days,
+    });
+  });
+
+  it("rejects malformed contribution data", () => {
+    expect(() =>
+      parseGitHubContributions({
+        total: { lastYear: 1 },
+        contributions: [{ date: "not-a-date", count: -1, level: 8 }],
+      }),
+    ).toThrow("Invalid GitHub contribution response");
   });
 });

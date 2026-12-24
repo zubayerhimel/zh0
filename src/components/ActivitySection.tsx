@@ -3,6 +3,7 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { Section, SectionHeading } from "@/components/Section";
 import { SOCIAL_LINKS } from "@/data/contact";
+import { useGitHubContributions } from "@/hooks/use-github-contributions";
 import { type ContributionDay, monthLabels, toWeeks } from "@/lib/site-stats";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +31,7 @@ const ActivitySection = () => {
   const scroller = useRef<HTMLDivElement>(null);
   const figure = useRef<HTMLElement>(null);
   const [hovered, setHovered] = useState<Hovered | null>(null);
+  const contributions = useGitHubContributions(stats.contributions);
 
   // On narrow screens the graph scrolls sideways; start at the most recent weeks.
   useEffect(() => {
@@ -37,8 +39,8 @@ const ActivitySection = () => {
     if (el) el.scrollLeft = el.scrollWidth;
   }, []);
 
-  if (!stats.contributions) return null;
-  const { total, days } = stats.contributions;
+  if (!contributions) return null;
+  const { total, days } = contributions;
   const weeks = toWeeks(days);
   const labels = monthLabels(weeks);
   const byDate = new Map(days.map((day) => [day.date, day]));

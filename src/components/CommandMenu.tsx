@@ -12,15 +12,13 @@ import { EMAIL, SOCIAL_LINKS } from "@/data/contact";
 import { projects } from "@/data/projects";
 import { useModKey } from "@/hooks/use-command-menu";
 import { useCopy } from "@/hooks/use-copy";
+import { useGitHubContributions } from "@/hooks/use-github-contributions";
 import { useTheme } from "@/hooks/use-theme";
 
-const SECTIONS = [
+const BASE_SECTIONS = [
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "stack", label: "Tech stack" },
-  ...(stats.contributions ? [{ id: "activity", label: "Activity" }] : []),
-  { id: "writing", label: "Writing" },
-  { id: "contact", label: "Contact" },
 ];
 
 const SOCIAL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -65,6 +63,13 @@ const CommandMenu = ({
   const { resolvedTheme, setTheme } = useTheme();
   const { copied, copy } = useCopy();
   const modKey = useModKey();
+  const contributions = useGitHubContributions(stats.contributions);
+  const sections = [
+    ...BASE_SECTIONS,
+    ...(contributions ? [{ id: "activity", label: "Activity" }] : []),
+    { id: "writing", label: "Writing" },
+    { id: "contact", label: "Contact" },
+  ];
 
   // The chosen action makes the sound (a route change plays navigate), so the menu closes quietly.
   const run = (action: () => void) => () => {
@@ -100,7 +105,7 @@ const CommandMenu = ({
               </Command.Empty>
 
               <Command.Group heading="Go to">
-                {SECTIONS.map((section) => (
+                {sections.map((section) => (
                   <Item key={section.id} icon={Hash} onSelect={goToSection(section.id)}>
                     {section.label}
                   </Item>

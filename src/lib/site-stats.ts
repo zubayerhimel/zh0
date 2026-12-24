@@ -13,6 +13,43 @@ export interface SiteStats {
   npmDownloads: number | null;
 }
 
+export type GitHubContributions = NonNullable<SiteStats["contributions"]>;
+
+const isContributionDay = (value: unknown): value is ContributionDay => {
+  if (!value || typeof value !== "object") return false;
+  const day = value as Partial<ContributionDay>;
+  return (
+    typeof day.date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(day.date) &&
+    typeof day.count === "number" &&
+    Number.isInteger(day.count) &&
+    day.count >= 0 &&
+    typeof day.level === "number" &&
+    Number.isInteger(day.level) &&
+    day.level >= 0 &&
+    day.level <= 4
+  );
+};
+
+/** Validates the public contribution API response before it reaches the UI. */
+export const parseGitHubContributions = (value: unknown): GitHubContributions => {
+  if (!value || typeof value !== "object") throw new Error("Invalid GitHub contribution response");
+  const data = value as {
+    total?: { lastYear?: unknown };
+    contributions?: unknown;
+  };
+  if (
+    typeof data.total?.lastYear !== "number" ||
+    !Number.isInteger(data.total.lastYear) ||
+    data.total.lastYear < 0 ||
+    !Array.isArray(data.contributions) ||
+    !data.contributions.every(isContributionDay)
+  ) {
+    throw new Error("Invalid GitHub contribution response");
+  }
+  return { total: data.total.lastYear, days: data.contributions };
+};
+
 /** Splits days into Sunday-first week columns, padding the first week so rows line up with weekdays. */
 export const toWeeks = (days: ContributionDay[]): (ContributionDay | null)[][] => {
   if (!days.length) return [];
