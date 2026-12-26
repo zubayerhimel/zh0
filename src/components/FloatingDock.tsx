@@ -50,9 +50,6 @@ export const FloatingDock = () => {
                   className={cn(dockButtonClass, item.active ? "dock-button-active" : "active:scale-95")}
                 >
                   <item.icon className="relative z-10 h-4 w-4" />
-                  {item.active && (
-                    <span className="absolute -bottom-0.5 left-1/2 z-10 h-1 w-1 -translate-x-1/2 rounded-full bg-primary-foreground shadow-sm" />
-                  )}
                 </Link>
               </TooltipTrigger>
               <TooltipContent side="top" sideOffset={10} className="dock-tooltip text-xs font-medium">
